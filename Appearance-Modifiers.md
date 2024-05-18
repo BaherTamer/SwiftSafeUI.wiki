@@ -77,3 +77,55 @@ fileprivate struct ViewForegroundColor: ViewModifier {
     }
 }
 ```
+
+
+
+# Overlay
+``` swift
+//
+//  ViewOverlay.swift
+//
+//  Created by @BaherTamer.
+//
+//  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
+//  Appearance modifiers
+
+import SwiftUI
+
+extension View {
+    /// Layers the views that you specify in front of this view.
+    ///
+    /// Use this method to handle the deprecation logic.
+    ///
+    /// If the device is running iOS 15.0 or later, the [``overlay(alignment:content:)``](https://developer.apple.com/documentation/swiftui/view/overlay(alignment:content:)) modifier is used.
+    /// For earlier versions, the [``overlay(_:alignment:)``](https://developer.apple.com/documentation/swiftui/view/overlay(_:alignment:)) modifier is used as a fallback.
+    ///
+    /// - Parameters:
+    ///   - alignment: The alignment that the modifier uses to position the
+    ///     implicit ``ZStack`` that groups the foreground views. The default
+    ///     is ``Alignment/center``.
+    ///   - content: A ``ViewBuilder`` that you use to declare the views to
+    ///     draw in front of this view, stacked in the order that you list them.
+    ///     The last view that you list appears at the front of the stack.
+    func viewOverlay<OverlayContent: View>(
+        alignment: Alignment = .center,
+        @ViewBuilder overlayContent: @escaping () -> OverlayContent
+    ) -> some View {
+        modifier(ViewOverlay(alignment: alignment, overlayContent: overlayContent))
+    }
+}
+
+fileprivate struct ViewOverlay<OverlayContent: View>: ViewModifier {
+    let alignment: Alignment
+    let overlayContent: () -> OverlayContent
+    
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 15.0, *) {
+            content.overlay(alignment: alignment, content: overlayContent)
+        } else {
+            content.overlay(overlayContent(), alignment: alignment)
+        }
+    }
+}
+```
