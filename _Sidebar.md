@@ -1,7 +1,13 @@
+<br>
+
 [[Home]]
 
 ### Appearance Modifiers
- - [[Tint Color]]
+  - [[Tint Color]]
+  - [[Tint Color]]
 
 ### Text & Symbol Modifiers
-- [[Autocapitalization]]
+  - [[Autocapitalization]]
+  - [[Tint Color]]
+
+<br>
