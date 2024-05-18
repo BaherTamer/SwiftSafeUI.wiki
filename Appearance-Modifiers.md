@@ -15,8 +15,8 @@ extension View {
     ///
     /// Use this method to handle the deprecation logic.
     ///
-    /// If the device is running iOS 16.0 or later, the [``tint``](https://developer.apple.com/documentation/swiftui/view/tint(_:)-23xyq) modifier is used.
-    /// For earlier versions, the [``accentColor``](https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)) modifier is used as a fallback.
+    /// If the device is running iOS 16.0 or later, the [``tint(_:)``](https://developer.apple.com/documentation/swiftui/view/tint(_:)-23xyq) modifier is used.
+    /// For earlier versions, the [``accentcolor(_:) ``](https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)) modifier is used as a fallback.
     ///
     /// - Parameter tint: The tint ``Color`` to apply.
     func tintColor(_ color: Color) -> some View {
@@ -56,8 +56,8 @@ extension View {
     ///
     /// Use this method to handle the deprecation logic.
     ///
-    /// If the device is running iOS 15.0 or later, the [``foregroundStyle``](https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)) modifier is used.
-    /// For earlier versions, the [``foregroundColor``](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)) modifier is used as a fallback.
+    /// If the device is running iOS 15.0 or later, the [``foregroundstyle(_:) ``](https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)) modifier is used.
+    /// For earlier versions, the [``foregroundcolor(_:) ``](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)) modifier is used as a fallback.
     ///
     /// - Parameter color: The foreground color to use when displaying this view.
     func viewForegroundColor(_ color: Color) -> some View {
