@@ -16,7 +16,7 @@ extension View {
     /// Use this method to handle the deprecation logic.
     ///
     /// If the device is running iOS 16.0 or later, the [``tint(_:)``](https://developer.apple.com/documentation/swiftui/view/tint(_:)-23xyq) modifier is used.
-    /// For earlier versions, the [``accentcolor(_:) ``](https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)) modifier is used as a fallback.
+    /// For earlier versions, the [``accentcolor(_:)``](https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)) modifier is used as a fallback.
     ///
     /// - Parameter tint: The tint ``Color`` to apply.
     func tintColor(_ color: Color) -> some View {
