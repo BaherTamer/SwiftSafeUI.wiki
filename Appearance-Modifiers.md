@@ -1,5 +1,4 @@
 # Tint Color
-
 ``` swift
 //
 //  TintColor.swift
@@ -38,8 +37,9 @@ fileprivate struct TintColor: ViewModifier {
 }
 ```
 
-# Foreground Color
 
+
+# Foreground Color
 ``` swift
 //
 //  ViewForegroundColor.swift
