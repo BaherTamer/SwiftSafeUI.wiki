@@ -44,7 +44,7 @@ fileprivate struct TintColor: ViewModifier {
 //
 //  ViewForegroundColor.swift
 //
-//  Created by @bahertamer.
+//  Created by @BaherTamer.
 //
 //  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
 //
@@ -88,7 +88,7 @@ fileprivate struct ViewForegroundColor: ViewModifier {
 //  Created by @BaherTamer.
 //
 //  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
-//  Appearance modifiers
+//
 
 import SwiftUI
 
@@ -125,6 +125,58 @@ fileprivate struct ViewOverlay<OverlayContent: View>: ViewModifier {
             content.overlay(alignment: alignment, content: overlayContent)
         } else {
             content.overlay(overlayContent(), alignment: alignment)
+        }
+    }
+}
+```
+
+
+
+# Background
+``` swift
+//
+//  ViewBackground.swift
+//
+//  Created by @BaherTamer.
+//
+//  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
+//
+
+import SwiftUI
+
+extension View {
+    /// Layers the views that you specify behind this view.
+    ///
+    /// Use this method to handle the deprecation logic.
+    ///
+    /// If the device is running iOS 15.0 or later, the [``background(alignment:content:)``](https://developer.apple.com/documentation/swiftui/view/background(alignment:content:)) modifier is used.
+    /// For earlier versions, the [``background(_:alignment:)``](https://developer.apple.com/documentation/swiftui/view/background(_:alignment:)) modifier is used as a fallback.
+    ///
+    /// - Parameters:
+    ///   - alignment: The alignment that the modifier uses to position the
+    ///     implicit ``ZStack`` that groups the background views. The default
+    ///     is ``Alignment/center``.
+    ///   - content: A ``ViewBuilder`` that you use to declare the views to draw
+    ///     behind this view, stacked in a cascading order from bottom to top.
+    ///     The last view that you list appears at the front of the stack.
+    func viewBackground<BackgroundContent: View>(
+        alignment: Alignment = .center,
+        @ViewBuilder backgroundContent: @escaping () -> BackgroundContent
+    ) -> some View {
+        modifier(ViewBackground(alignment: alignment, backgroundContent: backgroundContent))
+    }
+}
+
+fileprivate struct ViewBackground<BackgroundContent: View>: ViewModifier {
+    let alignment: Alignment
+    let backgroundContent: () -> BackgroundContent
+    
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 15.0, *) {
+            content.background(alignment: alignment, content: backgroundContent)
+        } else {
+            content.background(backgroundContent(), alignment: alignment)
         }
     }
 }
