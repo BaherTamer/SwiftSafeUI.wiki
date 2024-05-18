@@ -15,8 +15,8 @@ extension View {
     ///
     /// Use this method to handle the deprecation logic.
     ///
-    /// If the device is running iOS 15.0 or later, the [``textInputAutocapitalization``](https://developer.apple.com/documentation/swiftui/view/textinputautocapitalization(_:)) modifier is used.
-    /// For earlier versions, the [``autocapitalization``](https://developer.apple.com/documentation/swiftui/view/autocapitalization(_:)) modifier is used as a fallback.
+    /// If the device is running iOS 15.0 or later, the [``textinputautocapitalization(_:)``](https://developer.apple.com/documentation/swiftui/view/textinputautocapitalization(_:)) modifier is used.
+    /// For earlier versions, the [``autocapitalization(_:)``](https://developer.apple.com/documentation/swiftui/view/autocapitalization(_:)) modifier is used as a fallback.
     ///
     /// - Parameter style: One of the capitalizing behaviors defined in the `TextAutocapitalizationType`.
     func textAutocapitalization(_ style: TextAutocapitalizationType) -> some View {
