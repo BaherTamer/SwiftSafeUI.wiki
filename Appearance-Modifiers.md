@@ -109,22 +109,22 @@ extension View {
     ///     The last view that you list appears at the front of the stack.
     func viewOverlay<OverlayContent: View>(
         alignment: Alignment = .center,
-        @ViewBuilder overlayContent: @escaping () -> OverlayContent
+        @ViewBuilder overlayContent: () -> OverlayContent
     ) -> some View {
-        modifier(ViewOverlay(alignment: alignment, overlayContent: overlayContent))
+        modifier(ViewOverlay(alignment: alignment, overlayContent: overlayContent()))
     }
 }
 
 fileprivate struct ViewOverlay<OverlayContent: View>: ViewModifier {
     let alignment: Alignment
-    let overlayContent: () -> OverlayContent
+    let overlayContent: OverlayContent
     
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 15.0, *) {
-            content.overlay(alignment: alignment, content: overlayContent)
+            content.overlay(alignment: alignment) { overlayContent }
         } else {
-            content.overlay(overlayContent(), alignment: alignment)
+            content.overlay(overlayContent, alignment: alignment)
         }
     }
 }
@@ -161,22 +161,21 @@ extension View {
     ///     The last view that you list appears at the front of the stack.
     func viewBackground<BackgroundContent: View>(
         alignment: Alignment = .center,
-        @ViewBuilder backgroundContent: @escaping () -> BackgroundContent
+        @ViewBuilder backgroundContent: () -> BackgroundContent
     ) -> some View {
-        modifier(ViewBackground(alignment: alignment, backgroundContent: backgroundContent))
+        modifier(ViewBackground(alignment: alignment, backgroundContent: backgroundContent()))
     }
 }
 
 fileprivate struct ViewBackground<BackgroundContent: View>: ViewModifier {
     let alignment: Alignment
-    let backgroundContent: () -> BackgroundContent
+    let backgroundContent: BackgroundContent
     
-    @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 15.0, *) {
-            content.background(alignment: alignment, content: backgroundContent)
+            content.background(alignment: alignment) { backgroundContent }
         } else {
-            content.background(backgroundContent(), alignment: alignment)
+            content.background(backgroundContent, alignment: alignment)
         }
     }
 }
