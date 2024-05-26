@@ -1,182 +1,72 @@
 # Tint Color
+> Applies the tint color using the appropriate modifier based on the iOS version.
+
+If the device is running iOS 16.0 or later, it uses the [`tint(_:)`](https://developer.apple.com/documentation/swiftui/view/tint(_:)-23xyq) modifier.
+For earlier versions, it falls back to the [`accentcolor(_:)`](https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)) modifier.
+
 ``` swift
-//
-//  TintColor.swift
-//
-//  Created by @BaherTamer.
-//
-//  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
-//
-
-import SwiftUI
-
-extension View {
-    /// Sets the tint color within this view.
-    ///
-    /// Use this method to handle the deprecation logic.
-    ///
-    /// If the device is running iOS 16.0 or later, the [``tint(_:)``](https://developer.apple.com/documentation/swiftui/view/tint(_:)-23xyq) modifier is used.
-    /// For earlier versions, the [``accentcolor(_:)``](https://developer.apple.com/documentation/swiftui/view/accentcolor(_:)) modifier is used as a fallback.
-    ///
-    /// - Parameter tint: The tint ``Color`` to apply.
-    func tintColor(_ color: Color) -> some View {
-        modifier(TintColor(color: color))
-    }
+Button("Increment", systemImage: "plus.circle.fill") {
+    counter += 1
 }
-
-fileprivate struct TintColor: ViewModifier {
-    let color: Color
-    
-    func body(content: Content) -> some View {
-        if #available(iOS 16.0, *) {
-            content.tint(color)
-        } else {
-            content.accentColor(color)
-        }
-    }
-}
+.safeTintColor(.green)
 ```
 
 
 
 # Foreground Color
+> Applies the foreground color using the appropriate modifier based on the iOS version.
+
+If the device is running iOS 15.0 or later, it uses the [`foregroundstyle(_:)`](https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)) modifier.
+For earlier versions, it falls back to the [`foregroundcolor(_:)`](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)) modifier.
+
 ``` swift
-//
-//  ViewForegroundColor.swift
-//
-//  Created by @BaherTamer.
-//
-//  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
-//
-
-import SwiftUI
-
-extension View {
-    /// Sets the color of the foreground elements displayed by this view.
-    ///
-    /// Use this method to handle the deprecation logic.
-    ///
-    /// If the device is running iOS 15.0 or later, the [``foregroundstyle(_:) ``](https://developer.apple.com/documentation/swiftui/view/foregroundstyle(_:)) modifier is used.
-    /// For earlier versions, the [``foregroundcolor(_:) ``](https://developer.apple.com/documentation/swiftui/view/foregroundcolor(_:)) modifier is used as a fallback.
-    ///
-    /// - Parameter color: The foreground color to use when displaying this view.
-    func viewForegroundColor(_ color: Color) -> some View {
-        modifier(ViewForegroundColor(color: color))
-    }
+HStack {
+    Image(systemName: "clock.fill")
+    Text("Current Time: 9:00 AM")
 }
-
-fileprivate struct ViewForegroundColor: ViewModifier {
-    let color: Color
-    
-    func body(content: Content) -> some View {
-        if #available(iOS 15.0, *) {
-            content.foregroundStyle(color)
-        } else {
-            content.foregroundColor(color)
-        }
-    }
-}
+.font(.title.bold())
+.safeForegroundColor(.secondary)
 ```
 
 
 
 # Overlay
+> Applies the overlay views using the appropriate modifier based on the iOS version.
+
+If the device is running iOS 15.0 or later, it uses the [`overlay(alignment:content:)`](https://developer.apple.com/documentation/swiftui/view/overlay(alignment:content:)) modifier.
+For earlier versions, it falls back to the [`overlay(_:alignment:)`](https://developer.apple.com/documentation/swiftui/view/overlay(_:alignment:)) modifier.
+
 ``` swift
-//
-//  ViewOverlay.swift
-//
-//  Created by @BaherTamer.
-//
-//  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
-//
-
-import SwiftUI
-
-extension View {
-    /// Layers the views that you specify in front of this view.
-    ///
-    /// Use this method to handle the deprecation logic.
-    ///
-    /// If the device is running iOS 15.0 or later, the [``overlay(alignment:content:)``](https://developer.apple.com/documentation/swiftui/view/overlay(alignment:content:)) modifier is used.
-    /// For earlier versions, the [``overlay(_:alignment:)``](https://developer.apple.com/documentation/swiftui/view/overlay(_:alignment:)) modifier is used as a fallback.
-    ///
-    /// - Parameters:
-    ///   - alignment: The alignment that the modifier uses to position the
-    ///     implicit ``ZStack`` that groups the foreground views. The default
-    ///     is ``Alignment/center``.
-    ///   - content: A ``ViewBuilder`` that you use to declare the views to
-    ///     draw in front of this view, stacked in the order that you list them.
-    ///     The last view that you list appears at the front of the stack.
-    func viewOverlay<OverlayContent: View>(
-        alignment: Alignment = .center,
-        @ViewBuilder overlayContent: () -> OverlayContent
-    ) -> some View {
-        modifier(ViewOverlay(alignment: alignment, overlayContent: overlayContent()))
-    }
-}
-
-fileprivate struct ViewOverlay<OverlayContent: View>: ViewModifier {
-    let alignment: Alignment
-    let overlayContent: OverlayContent
-    
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if #available(iOS 15.0, *) {
-            content.overlay(alignment: alignment) { overlayContent }
-        } else {
-            content.overlay(overlayContent, alignment: alignment)
+HStack(spacing: 24) {
+    Text("Tag")
+    Text("Selected Tag")
+        .safeOverlay {
+            RoundedRectangle(cornerRadius: 5)
+                .fill(.blue)
+                .opacity(0.5)
+                .padding(-8)
         }
-    }
+    Text("Tag")
 }
 ```
 
 
 
 # Background
+> Applies the background views using the appropriate modifier based on the iOS version.
+
+If the device is running iOS 15.0 or later, it uses the [`background(alignment:content:)`](https://developer.apple.com/documentation/swiftui/view/background(alignment:content:)) modifier.
+For earlier versions, it falls back to the [`background(_:alignment:)`](https://developer.apple.com/documentation/swiftui/view/background(_:alignment:)) modifier.
+
 ``` swift
-//
-//  ViewBackground.swift
-//
-//  Created by @BaherTamer.
-//
-//  Check out more modifiers at: https://github.com/BaherTamer/SwiftUIDeprecationHandler
-//
-
-import SwiftUI
-
-extension View {
-    /// Layers the views that you specify behind this view.
-    ///
-    /// Use this method to handle the deprecation logic.
-    ///
-    /// If the device is running iOS 15.0 or later, the [``background(alignment:content:)``](https://developer.apple.com/documentation/swiftui/view/background(alignment:content:)) modifier is used.
-    /// For earlier versions, the [``background(_:alignment:)``](https://developer.apple.com/documentation/swiftui/view/background(_:alignment:)) modifier is used as a fallback.
-    ///
-    /// - Parameters:
-    ///   - alignment: The alignment that the modifier uses to position the
-    ///     implicit ``ZStack`` that groups the background views. The default
-    ///     is ``Alignment/center``.
-    ///   - content: A ``ViewBuilder`` that you use to declare the views to draw
-    ///     behind this view, stacked in a cascading order from bottom to top.
-    ///     The last view that you list appears at the front of the stack.
-    func viewBackground<BackgroundContent: View>(
-        alignment: Alignment = .center,
-        @ViewBuilder backgroundContent: () -> BackgroundContent
-    ) -> some View {
-        modifier(ViewBackground(alignment: alignment, backgroundContent: backgroundContent()))
+Text("SwiftSafeUI")
+    .font(.title)
+    .padding(35)
+    .safeBackground {
+        LinearGradient(
+            colors: [.teal, .mint],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
     }
-}
-
-fileprivate struct ViewBackground<BackgroundContent: View>: ViewModifier {
-    let alignment: Alignment
-    let backgroundContent: BackgroundContent
-    
-    func body(content: Content) -> some View {
-        if #available(iOS 15.0, *) {
-            content.background(alignment: alignment) { backgroundContent }
-        } else {
-            content.background(backgroundContent, alignment: alignment)
-        }
-    }
-}
 ```
