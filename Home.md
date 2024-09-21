@@ -3,10 +3,13 @@ Welcome to the SwiftSafeUI usage examples wiki! Here you'll find various example
 
 ## Table of Contents
 **Appearance Modifiers**
-* [Tint Color](https://github.com/BaherTamer/SwiftUIDeprecationHandler/wiki/Appearance-Modifiers#tint-color)
-* [Foreground Color](https://github.com/BaherTamer/SwiftUIDeprecationHandler/wiki/Appearance-Modifiers#foreground-color)
-* [Overlay](https://github.com/BaherTamer/SwiftUIDeprecationHandler/wiki/Appearance-Modifiers#overlay)
-* [Background](https://github.com/BaherTamer/SwiftUIDeprecationHandler/wiki/Appearance-Modifiers#background)
+* [Tint Color](https://github.com/BaherTamer/SwiftSafeUI/wiki/Appearance-Modifiers#tint-color)
+* [Foreground Color](https://github.com/BaherTamer/SwiftSafeUI/wiki/Appearance-Modifiers#foreground-color)
+* [Overlay](https://github.com/BaherTamer/SwiftSafeUI/wiki/Appearance-Modifiers#overlay)
+* [Background](https://github.com/BaherTamer/SwiftSafeUI/wiki/Appearance-Modifiers#background)
+
+**Input & Event Modifiers**
+* [On Change](https://github.com/BaherTamer/SwiftSafeUI/wiki/Input-&-Event-Modifiers#on-change)
 
 **Text & Symbol Modifiers**
-* [Autocapitalization](https://github.com/BaherTamer/SwiftUIDeprecationHandler/wiki/Text-&-Symbol-Modifiers#autocapitalization)
+* [Autocapitalization](https://github.com/BaherTamer/SwiftSafeUI/wiki/Text-&-Symbol-Modifiers#autocapitalization)
