@@ -8,6 +8,9 @@ Welcome to the SwiftSafeUI usage examples wiki! Here you'll find various example
 * [Overlay](https://github.com/BaherTamer/SwiftSafeUI/wiki/Appearance-Modifiers#overlay)
 * [Background](https://github.com/BaherTamer/SwiftSafeUI/wiki/Appearance-Modifiers#background)
 
+**Auxiliary View Modifiers**
+* [Navigation Bar Hidden](https://github.com/BaherTamer/SwiftSafeUI/wiki/Auxiliary-View-Modifiers#navigation-bar-hidden)
+
 **Input & Event Modifiers**
 * [On Change](https://github.com/BaherTamer/SwiftSafeUI/wiki/Input-&-Event-Modifiers#on-change)
 
